@@ -1,0 +1,43 @@
+# Install torch and flash-attn FIRST — see README (they need a specific index /
+# a prebuilt wheel and cannot be resolved from this file):
+#   pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
+#       --index-url https://download.pytorch.org/whl/cu124
+#   pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl
+
+# Core — transformers is pinned: Qwen3-VL needs >=4.57, InternVL3.5 needs <5.
+transformers==4.57.3
+accelerate
+safetensors
+huggingface_hub
+numpy
+
+# Qwen3-VL inputs
+qwen-vl-utils==0.0.14
+Pillow
+
+# InternVL3.5 (remote code)
+einops
+timm
+sentencepiece
+protobuf
+
+# Video decoding
+decord
+torchcodec==0.2
+
+# Config / CLI
+hydra-core
+omegaconf
+pyyaml
+tqdm
+logzero
+
+# Scoring and reports
+pandas==2.1.*
+nltk
+matplotlib
+
+# Training
+deepspeed==0.17.1
+peft
+wandb

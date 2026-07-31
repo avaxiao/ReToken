@@ -1,0 +1,29 @@
+_target_: solvers.qwenvl_3_retoken_solver.Qwen_3_VL_ReToken_Solver
+name: qwen3_VL_retoken
+
+
+# topk accepts a single value or a list. 
+# topk uses 128 implies input all visual tokens (because the largest context size is 100)
+topk: [1, 128]
+encode_chunk_size: 128
+
+########################################################
+
+
+# Published ReToken checkpoint. Point at a local directory instead to
+# evaluate your own training run.
+model_path: AvaXiao/ReToken-Qwen3VL-8B
+
+# output files saved with this flag_save_name
+flag_save_name: retoken_qwen3vl_8b
+########################################################
+
+model_config: # True / False
+  enable_retoken: True
+  two_pass_inference: True   # implies retrieval_by_voting
+  early_layer_budget: 128
+  
+image_root: "${basic.image_root}"
+debug_mode: "${basic.debug_mode}"
+output_model_root: ${basic.output_root}/${solver.name}_${basic.mode}/topk_${solver.topk}_${solver.flag_save_name}
+output_dir: ${solver.output_model_root}/result

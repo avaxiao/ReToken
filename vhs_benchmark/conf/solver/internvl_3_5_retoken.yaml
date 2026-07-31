@@ -1,0 +1,31 @@
+_target_: solvers.internvl_retoken_solver.InternVL_ReToken_Solver
+name: internvl3_5_8b_retoken
+
+# topk accepts a single value or a list. 
+# topk uses 128 implies input all visual tokens (because the largest context size is 100)
+topk: [1, 128]
+
+huggingface_model_id: OpenGVLab/InternVL3_5-8B
+template_name: internvl2_5
+max_new_tokens: 16
+
+########################################################
+
+# Published ReToken checkpoint. Point at a local directory instead to
+# evaluate your own training run.
+model_path: AvaXiao/ReToken-InternVL3.5-8B
+
+# output files saved with this flag_save_name
+flag_save_name: internvl3_5_8b_retoken_lastlayer
+########################################################
+
+
+# Paths come from conf/config.yaml -- edit them there, in one place.
+output_root: ${basic.output_root}
+
+image_root: ${basic.image_root}
+test_file_base: ${basic.test_file_base}
+
+debug_mode: "${basic.debug_mode}"
+output_model_root: ${solver.output_root}/${solver.name}_${basic.mode}/topk_${solver.topk}_${solver.flag_save_name}
+output_dir: ${solver.output_model_root}/result

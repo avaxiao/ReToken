@@ -1,0 +1,33 @@
+# Visual Haystack, single-needle configuration.
+#
+# EDIT THE THREE PATHS BELOW before the first run. They are the only place paths
+# are declared for this benchmark -- every solver config (Qwen3-VL and
+# InternVL3.5, ReToken and ReKV) inherits them, so nothing else needs changing.
+#
+# Any of them can still be overridden per run from the command line, e.g.
+#   python vhs_benchmark/main_multiple_topK.py basic.image_root=/other/coco
+
+defaults:
+  - solver: qwenvl_3_retoken
+  - _self_
+
+basic:
+  # --- paths: set these to your machine ------------------------------------
+  # COCO images (the VHs haystack is drawn from them)
+  image_root: /path/to/datasets/coco
+  # VHs QA files (visual_haystack_<N>.json)
+  test_file_base: /path/to/datasets/VHs_qa/single_needle/VHs_large
+  # where per-sample results and logs are written
+  output_root: /path/to/ReToken/vhs_benchmark/output_single_needle
+  # -------------------------------------------------------------------------
+
+  debug_mode: False
+  position_exp: False
+  mode: single_needle
+  output_model_root: ${basic.output_root}/${solver.name}_${basic.mode}
+  output_dir: ${basic.output_model_root}/result
+  image_counts: ["oracle", 2, 3, 5, 10, 20, 50, 100]
+
+hydra:
+  run:
+    dir: ${oc.select:solver.output_model_root,basic.output_model_root}/logs

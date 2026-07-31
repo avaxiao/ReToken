@@ -1,0 +1,46 @@
+# ReKV baseline on Qwen3-VL-8B (Visual Haystack).
+#   python vhs_benchmark/main_multiple_topK.py solver=qwenvl_3_rekv
+#
+# Same episodic KV-cache pipeline as ReToken, but retrieval is scored by
+# query·key similarity on the FROZEN base model -- no learned retrieval token.
+# That is the comparison this baseline exists to provide: identical encoding and
+# identical decoding budget, only the *scoring* of which blocks to retrieve
+# differs. Consequently:
+#   * model_path is the stock base model, not a ReToken checkpoint. The model
+#     asserts `tune_mm_retriever` is False when enable_retoken: False, so a
+#     ReToken checkpoint will (correctly) refuse to load here.
+#   * no two_pass_inference / voting -- those are ReToken mechanisms.
+
+_target_: solvers.qwenvl_3_retoken_solver.Qwen_3_VL_ReToken_Solver
+name: qwen3_VL_rekv
+
+# topk accepts a single value or a list. 
+# topk uses 128 implies input all visual tokens (because the largest context size is 100)
+topk: [1, 128]
+encode_chunk_size: 128
+
+########################################################
+# Stock base model -- the ReKV baseline trains nothing.
+model_path: Qwen/Qwen3-VL-8B-Instruct
+flag_save_name: rekv_baseline_qwen3vl_8b
+########################################################
+
+# Retrieval-only ablation: score blocks with the NEEDLE (the target object)
+# instead of the full question. The answer is still decoded from the question,
+# so this isolates how much recall the baseline loses to the query being a
+# sentence rather than the object being searched for.
+use_needle_query: False
+# False -> score query·key (plain ReKV); True -> score in value space (V·V).
+# Same knob name and nesting as the InternVL config.
+retrieve_with_V_V: False
+
+model_config: # True / False
+  enable_retoken: False      # query·key retrieval instead of the retrieval token
+  two_pass_inference: False  # ReToken-only (would also force retrieval_by_voting)
+  retrieval_by_voting: False
+  early_layer_budget: 0      # no wide early-layer pass
+
+image_root: "${basic.image_root}"
+debug_mode: "${basic.debug_mode}"
+output_model_root: ${basic.output_root}/${solver.name}_${basic.mode}/topk_${solver.topk}_${solver.flag_save_name}
+output_dir: ${solver.output_model_root}/result

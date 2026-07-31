@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ReToken"
+version = "1.0"
+description = "ReToken: Learned Retrieval Tokens for Long-Context Multimodal Retrieval."
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+# Runtime dependencies live in requirements.txt: torch and flash-attn need a
+# specific index / prebuilt wheel and cannot be resolved from here.
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["model*", "video_qa_ReToken*"]
+exclude = [".git*", "results*", "*.log", "*.pyc"]

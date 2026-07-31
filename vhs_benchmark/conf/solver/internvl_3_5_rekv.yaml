@@ -1,0 +1,46 @@
+# ReKV baseline on InternVL3.5-8B (Visual Haystack).
+#   python vhs_benchmark/main_multiple_topK.py solver=internvl_3_5_rekv
+#
+# Same retrieval-then-answer pipeline as ReToken, but frames are scored by
+# query·key similarity on the FROZEN base model -- no learned retrieval token.
+# Encoding and decoding budget are identical to the ReToken run; only the
+# scoring of which frames to retrieve differs.
+#
+# The trained retriever tensors are irrelevant to this baseline and are not
+# loaded (that follows from enable_retoken: False) -- it runs the pure
+# OpenGVLab/InternVL3_5-8B base.
+
+_target_: solvers.internvl_retoken_solver.InternVL_ReToken_Solver
+name: internvl3_5_8b_rekv
+# enable_retoken: False selects the baseline
+enable_retoken: False
+
+# topk accepts a single value or a list. 
+# topk uses 128 implies input all visual tokens (because the largest context size is 100)
+topk: [1, 128]
+
+huggingface_model_id: OpenGVLab/InternVL3_5-8B
+template_name: internvl2_5
+max_new_tokens: 16
+
+########################################################
+
+model_path: OpenGVLab/InternVL3_5-8B
+# retrieve_with_V_V then picks how rames are scored
+# False = query·key (plain ReKV), True = value space (V·V).
+retrieve_with_V_V: False
+# Retrieval-only ablation: score frames with the NEEDLE (the target object)
+# instead of the full question; the answer is still decoded from the question.
+use_needle_query: False
+flag_save_name: rekv_baseline_internvl3_5_8b
+########################################################
+
+# Paths come from conf/config.yaml -- edit them there, in one place.
+output_root: ${basic.output_root}
+
+image_root: ${basic.image_root}
+test_file_base: ${basic.test_file_base}
+
+debug_mode: "${basic.debug_mode}"
+output_model_root: ${solver.output_root}/${solver.name}_${basic.mode}/topk_${solver.topk}_${solver.flag_save_name}
+output_dir: ${solver.output_model_root}/result

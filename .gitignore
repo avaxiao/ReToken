@@ -1,0 +1,33 @@
+# Evaluation outputs (written by the eval scripts; never part of the release)
+vhs_benchmark/output_single_needle/
+vhs_benchmark/output_multineedle/
+results/
+vis/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / build artifacts (created by `pip install -e .`)
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Logs and Hydra run dirs
+*.log
+outputs/
+multirun/
+.ipynb_checkpoints/
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+*.swp
