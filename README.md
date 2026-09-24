@@ -1,6 +1,10 @@
 <h1 align="center">ReToken: One Token to Improve Vision–Language Models for Visual Retrieval</h1>
 
 <p align="center">
+  <strong>NeurIPS 2026</strong>
+</p>
+
+<p align="center">
   <a href="https://arxiv.org/abs/2607.28627" target="_blank">
     <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv">
   </a>
@@ -14,12 +18,12 @@
 
 <p align="center">
   <strong>Authors:</strong>
-  <a href="https://avaxiao.github.io" target="_blank">Yao Xiao<sup>1</sup></a>,
-  <a href="https://rxtan2.github.io" target="_blank">Reuben Tan<sup>2</sup></a>,
-  <a href="https://zzhu.vision" target="_blank">Zhen Zhu<sup>1,3</sup></a>,
-  <a href="https://yuqunw.github.io" target="_blank">Yuqun Wu<sup>1</sup></a>,
-  <a href="https://www.microsoft.com/en-us/research/people/jfgao/" target="_blank">Jianfeng Gao<sup>2</sup></a>,
-  <a href="https://dhoiem.cs.illinois.edu" target="_blank">Derek Hoiem<sup>1</sup></a>  
+  <a href="https://avaxiao.github.io" target="_blank">Yao Xiao</a><sup>1</sup>,
+  <a href="https://rxtan2.github.io" target="_blank">Reuben Tan</a><sup>2</sup>,
+  <a href="https://zzhu.vision" target="_blank">Zhen Zhu</a><sup>1,3</sup>,
+  <a href="https://yuqunw.github.io" target="_blank">Yuqun Wu</a><sup>1</sup>,
+  <a href="https://www.microsoft.com/en-us/research/people/jfgao/" target="_blank">Jianfeng Gao</a><sup>2</sup>,
+  <a href="https://dhoiem.cs.illinois.edu" target="_blank">Derek Hoiem</a><sup>1</sup>  
   <br>
   <sup>1</sup>University of Illinois at Urbana-Champaign, <sup>2</sup>Microsoft Research, <sup>3</sup>Google DeepMind
 </p>
