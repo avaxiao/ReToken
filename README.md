@@ -1,7 +1,7 @@
-<h1 align="center">ReToken: One Token to Improve Vision–Language Models for Visual Retrieval</h1>
+<h1 align="center">ReToken: Improving Long-Context VLMs with Visual Retrieval Token</h1>
 
 <p align="center">
-  <strong>NeurIPS 2026</strong>
+  🎉 <strong>NeurIPS 2026</strong>
 </p>
 
 <p align="center">
@@ -25,10 +25,10 @@
   <a href="https://www.microsoft.com/en-us/research/people/jfgao/" target="_blank">Jianfeng Gao</a><sup>2</sup>,
   <a href="https://dhoiem.cs.illinois.edu" target="_blank">Derek Hoiem</a><sup>1</sup>  
   <br>
-  <sup>1</sup>University of Illinois at Urbana-Champaign, <sup>2</sup>Microsoft Research, <sup>3</sup>Google DeepMind
+  <sup>1</sup>University of Illinois Urbana-Champaign, <sup>2</sup>Microsoft Research, <sup>3</sup>Google DeepMind
 </p>
 
-## 🧠 Overview
+## Overview
 
 Attention tells you where a VLM looks, so shouldn't it tell you which frames matter? It doesn't: the retrieval signal lives in the **value space**, and a single learned token is enough to read it out.
 
@@ -42,7 +42,7 @@ Attention tells you where a VLM looks, so shouldn't it tell you which frames mat
 | ReToken on Qwen3-VL-8B | [`AvaXiao/ReToken-Qwen3VL-8B`](https://huggingface.co/AvaXiao/ReToken-Qwen3VL-8B) |
 | ReToken on InternVL3.5-8B | [`AvaXiao/ReToken-InternVL3.5-8B`](https://huggingface.co/AvaXiao/ReToken-InternVL3.5-8B) |
 
-## 📦 Installation
+## Installation
 
 ```bash
 git clone https://github.com/avaxiao/ReToken.git
@@ -65,7 +65,7 @@ both backbones at once (Qwen3-VL needs `>=4.57`, InternVL3.5 remote code needs
 `<5`). Installing unpinned pulls a much newer torch and the flash-attn build
 fails.
 
-## 📊 Evaluation
+## Evaluation
 
 ### 1. Visual Haystacks (VHs)
 
@@ -273,7 +273,7 @@ Key arguments:
 | `--strategies` | any of `gt_frames`, `evenly_sample`, `retoken` |
 
 
-## 🏋️ Training
+## Training
 
 Only the retrieval token trains; the backbone stays frozen.
 
@@ -351,22 +351,24 @@ Launcher: [`InternVL-ReToken/scripts/train_internvl3_5_8b_retoken.sh`](InternVL-
 
 
 
-## 📈 Citation
+## Citation
 
 If you find **ReToken** useful, please consider citing:
 
 ```bibtex
-@article{xiao2026retoken,
-  title={ReToken: One Token to Improve Vision-Language Models for Visual Retrieval},
-  author={Xiao, Yao and Tan, Reuben and Zhu, Zhen and Wu, Yuqun and Gao, Jianfeng and Hoiem, Derek},
-  journal={arXiv preprint arXiv:2607.28627},
-  year={2026}
+@inproceedings{
+xiao2026retoken,
+title={ReToken: Improving Long-Context {VLM}s with Visual Retrieval Token},
+author={Yao Xiao and Reuben Tan and Zhen Zhu and Yuqun Wu and Jianfeng Gao and Derek Hoiem},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
+url={https://openreview.net/forum?id=3wq3a93YtO}
 }
 ```
 
 ---
 
-## 📝 Acknowledgements
+## Acknowledgements
 
 This work is built upon [ReKV](https://github.com/Becomebright/ReKV),
 [Visual Haystacks](https://github.com/visual-haystacks/vhs_benchmark),
